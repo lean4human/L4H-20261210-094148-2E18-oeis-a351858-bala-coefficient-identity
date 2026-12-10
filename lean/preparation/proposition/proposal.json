@@ -1,0 +1,99 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For $n\\in\\{0,1,2,\\ldots\\}$, define the $n$th term of OEIS A351858 by",
+      "id": "natural-index",
+      "lean_fragment": "∀ n : ℕ,",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=[x^n]\\frac{(1+x+x^2)^{3n}}{(1+x)^{2n}}.",
+      "id": "coefficient-definition",
+      "lean_fragment": "coeff n ((1 + X + X ^ 2 : PowerSeries ℚ) ^ (3 * n) *\n      ((1 + X) ^ (2 * n))⁻¹)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The denominator has constant term $1$, so it has a multiplicative inverse in this ring.",
+      "id": "formal-inverse",
+      "lean_fragment": "((1 + X) ^ (2 * n))⁻¹",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{3n}{k}\\binom{n-k}{k}",
+      "id": "finite-binomial-equality",
+      "lean_fragment": "=\n      ((∑ k ∈ Finset.range (n / 2 + 1), (3 * n).choose k * (n - k).choose k : ℕ) : ℚ)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The sum is evaluated in $\\mathbb{N}$ and then viewed in $\\mathbb{Q}$.",
+      "id": "natural-sum-rational-cast",
+      "lean_fragment": "((∑ k ∈ Finset.range (n / 2 + 1), (3 * n).choose k * (n - k).choose k : ℕ) : ℚ)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-190ed0f6ac197afcde1b4e708a016e89e22c44b3",
+  "reading": {
+    "en": {
+      "contribution": "The Lean target expresses one equality at every natural index. It forms the rational formal quotient independently and compares its coefficient with the inclusive binomial sum computed in the naturals and cast to the rationals.",
+      "credit": "Peter Bala is credited for the OEIS A351858 entry dated 27 February 2022. FORMULA presents the conjecture. The fixed TrureTuring theorem is the prior formal proof of the finite equality.",
+      "motivation": "OEIS A351858 defines a sequence by taking a formal coefficient of a rational expression. The conjectured identity gives a single finite sum of ordinary binomial products for computing each coefficient.",
+      "statement": "For $n\\in\\{0,1,2,\\ldots\\}$, define the $n$th term of OEIS A351858 by\n$$\na(n)=[x^n]\\frac{(1+x+x^2)^{3n}}{(1+x)^{2n}}.\n$$\nDoes Bala’s identity\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{3n}{k}\\binom{n-k}{k}\n$$\nhold for every such $n$?",
+      "title": "Bala’s finite binomial sum conjecture for OEIS A351858"
+    },
+    "zh": {
+      "contribution": "Lean 命题涵盖每个自然数下标。先独立定义有理系数形式幂级数的商，再把系数与包含两个端点的自然数和转换成的有理数比较。",
+      "credit": "OEIS A351858 的 AUTHOR 栏署名 Peter Bala，日期为 2022 年 2 月 27 日。FORMULA 栏提出该猜想。固定版本的 TrureTuring 声明证明了完整的有限和等式。",
+      "motivation": "OEIS A351858 通过提取一个有理表达式的形式幂级数系数来定义数列。猜想为每个系数给出二项式系数乘积的单重有限和。",
+      "statement": "对 $n\\in\\{0,1,2,\\ldots\\}$，定义 OEIS A351858 的第 $n$ 项为\n$$\na(n)=[x^n]\\frac{(1+x+x^2)^{3n}}{(1+x)^{2n}}.\n$$\nBala 提出的等式\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{3n}{k}\\binom{n-k}{k}\n$$\n是否对每个这样的 $n$ 成立？",
+      "title": "Bala 关于 OEIS A351858 的有限二项式系数和猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-094148-2E18-oeis-a351858-bala-coefficient-identity",
+  "review_scope": {
+    "boundary_cases": "At n = 0 the series is one and the RHS is choose(0,0) squared. At n = 1 the sum also has only k = 0. At even n the last summand uses the integer n / 2.",
+    "correspondence": {
+      "conclusion": "For every n the rational coefficient equals the natural sum of the two binomial factors for k from zero through floor(n/2), viewed in ℚ.",
+      "correspondence": "Lean uses coeff n, the same two powers, an inverse for division, and Finset.range (n / 2 + 1) for the inclusive range. The outer cast makes the right-hand side rational.",
+      "definitions": "The formal quotient is evaluated in ℚ[[x]], where a denominator of constant coefficient one is a unit. The sum uses ordinary natural-number binomial coefficients.",
+      "hypotheses": "The variable n runs over all natural numbers beginning at zero. Formal division is defined at each n by the unit property of the denominator.",
+      "reviewer": "site-review-5FB3_cPqyXnRPzV3R56jQprQtr8p_Hw5x4H4GkeB3i0",
+      "scope": "The target is the finite identity in FORMULA. COMMENTS separately asks about prime-power supercongruences for the family and for a two-parameter extension.",
+      "source_statement": "OEIS A351858 revision 31 gives the formal coefficient in NAME, the starting index in OFFSET, and the proposed finite sum in the conjecture line in FORMULA."
+    },
+    "dependencies": "The frozen target imports the Mathlib power-series inverse and binomial modules. The proposed reference proof uses the fixed TrureTuring declaration as a proof of this target.",
+    "domains": "Both n and k are natural numbers. Binomial calculations and summation take place in ℕ, and the coefficient and equality take place in ℚ.",
+    "nonvacuity": "The quantifier includes zero. At every n the denominator is a unit, and the finite sum always contains its term at k = 0.",
+    "preparer": "site-publication-190ed0f6ac197afcde1b4e708a016e89e22c44b3",
+    "reviewer": "site-review-5FB3_cPqyXnRPzV3R56jQprQtr8p_Hw5x4H4GkeB3i0",
+    "source_sha256": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc",
+    "target_digest": "f4dcd244935b4dda33a311b90f20d908e5f05c316fdf19e673476495f3c38bb7"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Peter Bala"
+    ],
+    "locator": "OEIS A351858, revision 31, FORMULA, “Conjecture: a(n) = Sum_{k = 0..floor(n/2)} C(3*n,k)*C(n-k,k).” The sequence is defined in NAME and starts at index 0 according to OFFSET.",
+    "path": "README.md",
+    "prior_credit": "Peter Bala proposed the finite binomial sum in OEIS A351858. TrureTuring proves the identity for every natural index in D5.S1.Recurrence.BalaTrinomialCoefficientIdentity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "190ed0f6ac197afcde1b4e708a016e89e22c44b3",
+    "sha256": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc"
+  },
+  "source_digest": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc",
+  "sources": {
+    "README.md": {
+      "sha256": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.RingTheory.PowerSeries.Inverse\nimport Mathlib.RingTheory.PowerSeries.Binomial\n\nopen PowerSeries\nopen scoped BigOperators\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ,\n    coeff n ((1 + X + X ^ 2 : PowerSeries ℚ) ^ (3 * n) *\n      ((1 + X) ^ (2 * n))⁻¹) =\n      ((∑ k ∈ Finset.range (n / 2 + 1), (3 * n).choose k * (n - k).choose k : ℕ) : ℚ)\n",
+    "state": "preparing",
+    "target_digest": "f4dcd244935b4dda33a311b90f20d908e5f05c316fdf19e673476495f3c38bb7"
+  },
+  "target_id": "proposition"
+}

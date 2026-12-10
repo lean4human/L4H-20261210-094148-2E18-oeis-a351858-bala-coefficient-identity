@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both n = 0 and n = 1 belong to the quantified domain and have a one-term sum with k = 0.",
+      "clause": "natural-index",
+      "conclusion": "The forall binder scopes over the coefficient and the finite binomial sum in the same equality.",
+      "definitions": "The first component of OFFSET 0,3 is the starting index. The displayed set is represented by Lean ℕ.",
+      "dependencies": "The binder uses the Lean natural-number type and introduces no dependency on a theorem about the sequence.",
+      "hypotheses": "The index has solely the stated natural-number type, and Lean introduces n without a further premise.",
+      "nonvacuity": "OFFSET starts the sequence at zero, so this quantifier immediately includes an actual source index.",
+      "quantifiers": "The domain lists zero and all subsequent integers, and the final question explicitly asks about every such n.",
+      "scope_and_credit": "Peter Bala’s FORMULA applies to the full zero-based A351858 sequence as established by the NAME and OFFSET fields.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n = 0 the powers are zero, making the quotient the constant series one and its degree-zero coefficient one.",
+      "clause": "coefficient-definition",
+      "conclusion": "The left-hand term is the coefficient of degree n of the indicated quotient, defined independently of the proposed sum.",
+      "definitions": "The NAME expression uses the numerator base 1 + x + x squared and the denominator base 1 + x, with coefficient extraction of degree n.",
+      "dependencies": "PowerSeries supplies the formal variable X and coeff, and the inverse import supplies the series inverse.",
+      "hypotheses": "The formal series are rational and the denominator is a unit because its constant coefficient is one.",
+      "nonvacuity": "A formal series coefficient is defined at each n. OEIS lists the first two terms as 1 and 1.",
+      "quantifiers": "The same arbitrary natural n supplies the coefficient index and the factors 3n and 2n in the exponents.",
+      "scope_and_credit": "This definition is the NAME of A351858 and belongs to the finite identity attributed to Peter Bala.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponent is zero at n = 0, when the denominator and its formal inverse are both the series one.",
+      "clause": "formal-inverse",
+      "conclusion": "Lean spells the division in the manuscript as product with an inverse and then takes coefficient n.",
+      "definitions": "The quotient is formed in ℚ[[x]], using multiplication by the formal inverse of (1 + x) to the power 2n.",
+      "dependencies": "Mathlib.RingTheory.PowerSeries.Inverse supplies the inverse operation over rational formal power series.",
+      "hypotheses": "The constant term of the denominator equals one for every n and supplies invertibility within the definitions.",
+      "nonvacuity": "The denominator is a unit for every allowed index, so the coefficient is defined throughout the domain.",
+      "quantifiers": "The unit property holds for every natural n because a natural power preserves constant coefficient one.",
+      "scope_and_credit": "The inverse expresses the denominator in Bala’s NAME formula and makes its formal interpretation explicit.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 and n = 1 only k = 0 occurs. At n = 2 the final index k = 1 contributes to the sum.",
+      "clause": "finite-binomial-equality",
+      "conclusion": "The extracted coefficient equals the finite sum of products with upper binomial indices 3n and n − k and lower index k in both.",
+      "definitions": "Natural division by two is the floor, Finset.range has an exclusive upper bound, and Nat.choose represents each ordinary binomial coefficient.",
+      "dependencies": "Nat.choose, Finset.range and the finite-sum notation give the right-hand side without assuming any number-theoretic congruence.",
+      "hypotheses": "Each summation index satisfies k ≤ n, ensuring that Lean natural subtraction n − k gives the intended integer difference.",
+      "nonvacuity": "Every range contains zero because the exclusive upper bound is n / 2 + 1, which is always positive.",
+      "quantifiers": "For each natural n the sum ranges over every natural k from zero through floor(n/2), both included.",
+      "scope_and_credit": "The equality is exactly the FORMULA conjecture. The neighboring COMMENTS conjectures concern prime-power supercongruences.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 0 and n = 1 the sole natural summand is one, and its rational coercion is one.",
+      "clause": "natural-sum-rational-cast",
+      "conclusion": "The cast compares the natural-valued sum in the field where the left-hand coefficient is already defined.",
+      "definitions": "The inner type annotation ℕ fixes the domain of the binomial products and sum. The outer type is ℚ.",
+      "dependencies": "Lean uses the canonical Nat-to-Rat coercion and the target’s two Mathlib imports for its mathematical vocabulary.",
+      "hypotheses": "The binomial factors are naturally nonnegative integers and the canonical map from naturals to rationals is defined on their sum.",
+      "nonvacuity": "The natural sum is finite for every n and the coercion is total, so both sides of the equality always denote values.",
+      "quantifiers": "For each n a single coercion acts on the sum of the terms indexed by its entire finite range.",
+      "scope_and_credit": "The cast formalizes the manuscript’s interpretation of Bala’s integer binomial sum in the rational coefficient ring.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "4ee8df63a192bfe092a7daca0a6ffcb94ce2e8ca56d286e7c9ecc19504d952a0",
+  "repository": "lean4human/L4H-20261210-094148-2E18-oeis-a351858-bala-coefficient-identity",
+  "reviewer_operation": "site-review-5FB3_cPqyXnRPzV3R56jQprQtr8p_Hw5x4H4GkeB3i0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen README includes the NAME definition, the zero-based range from OFFSET and the universal equality from the FORMULA conjecture. Target.lean accounts for the index, coefficient, denominator, both finite-sum endpoints, both binomial factors and the rational interpretation of the natural sum. COMMENTS contains the separate supercongruence questions. AUTHOR credits Peter Bala and supplies the entry date.",
+  "source_digest": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc",
+  "target_id": "proposition"
+}
