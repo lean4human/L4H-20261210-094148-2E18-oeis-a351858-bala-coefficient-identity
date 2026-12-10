@@ -24,6 +24,30 @@
           "value": "这一等式将有理形式幂级数的系数表示为二项式系数乘积的单重有限和。"
         }
       },
+      "review": {
+        "boundary_cases": "At n = 0 the series is one and the RHS is choose(0,0) squared. At n = 1 the sum also has only k = 0. At even n the last summand uses the integer n / 2.",
+        "correspondence": {
+          "conclusion": "For every n the rational coefficient equals the natural sum of the two binomial factors for k from zero through floor(n/2), viewed in ℚ.",
+          "correspondence": "Lean uses coeff n, the same two powers, an inverse for division, and Finset.range (n / 2 + 1) for the inclusive range. The outer cast makes the right-hand side rational.",
+          "definitions": "The formal quotient is evaluated in ℚ[[x]], where a denominator of constant coefficient one is a unit. The sum uses ordinary natural-number binomial coefficients.",
+          "hypotheses": "The variable n runs over all natural numbers beginning at zero. Formal division is defined at each n by the unit property of the denominator.",
+          "reviewer": "site-review-5FB3_cPqyXnRPzV3R56jQprQtr8p_Hw5x4H4GkeB3i0",
+          "scope": "The target is the finite identity in FORMULA. COMMENTS separately asks about prime-power supercongruences for the family and for a two-parameter extension.",
+          "source_statement": "OEIS A351858 revision 31 gives the formal coefficient in NAME, the starting index in OFFSET, and the proposed finite sum in the conjecture line in FORMULA."
+        },
+        "dependencies": "The frozen target imports the Mathlib power-series inverse and binomial modules. The proposed reference proof uses the fixed TrureTuring declaration as a proof of this target.",
+        "domains": "Both n and k are natural numbers. Binomial calculations and summation take place in ℕ, and the coefficient and equality take place in ℚ.",
+        "evidence": {
+          "audit_sha256": "a2ff05f692816e138e706175dfc2f23fb478290213b9f7fde8cb105e2fbc32a4",
+          "owner_pull_request": 1,
+          "proposal_sha256": "4ee8df63a192bfe092a7daca0a6ffcb94ce2e8ca56d286e7c9ecc19504d952a0"
+        },
+        "nonvacuity": "The quantifier includes zero. At every n the denominator is a unit, and the finite sum always contains its term at k = 0.",
+        "preparer": "site-publication-190ed0f6ac197afcde1b4e708a016e89e22c44b3",
+        "reviewer": "site-review-5FB3_cPqyXnRPzV3R56jQprQtr8p_Hw5x4H4GkeB3i0",
+        "source_sha256": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc",
+        "target_digest": "f4dcd244935b4dda33a311b90f20d908e5f05c316fdf19e673476495f3c38bb7"
+      },
       "source": {
         "authors": [
           "Peter Bala"
@@ -34,7 +58,7 @@
         "revision": "190ed0f6ac197afcde1b4e708a016e89e22c44b3",
         "sha256": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "f4dcd244935b4dda33a311b90f20d908e5f05c316fdf19e673476495f3c38bb7"
     }
   }
