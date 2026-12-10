@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-094148-2E18-oeis-a351858-bala-coefficient-identity",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For $n\\in\\{0,1,2,\\ldots\\}$, define the $n$th term of OEIS A351858 by\n$$\na(n)=[x^n]\\frac{(1+x+x^2)^{3n}}{(1+x)^{2n}}.\n$$\nDoes Bala’s identity\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{3n}{k}\\binom{n-k}{k}\n$$\nhold for every such $n$?",
+          "title": "Bala’s finite binomial sum conjecture for OEIS A351858",
+          "value": "The identity expresses a coefficient of a rational formal power series as a single finite sum of products of binomial coefficients."
+        },
+        "zh": {
+          "statement": "对 $n\\in\\{0,1,2,\\ldots\\}$，定义 OEIS A351858 的第 $n$ 项为\n$$\na(n)=[x^n]\\frac{(1+x+x^2)^{3n}}{(1+x)^{2n}}.\n$$\nBala 提出的等式\n$$\na(n)=\\sum_{k=0}^{\\lfloor n/2\\rfloor}\\binom{3n}{k}\\binom{n-k}{k}\n$$\n是否对每个这样的 $n$ 成立？",
+          "title": "Bala 关于 OEIS A351858 的有限二项式系数和猜想",
+          "value": "这一等式将有理形式幂级数的系数表示为二项式系数乘积的单重有限和。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Peter Bala"
+        ],
+        "locator": "OEIS A351858, revision 31, FORMULA, “Conjecture: a(n) = Sum_{k = 0..floor(n/2)} C(3*n,k)*C(n-k,k).” The sequence is defined in NAME and starts at index 0 according to OFFSET.",
+        "path": "README.md",
+        "prior_credit": "Peter Bala proposed the finite binomial sum in OEIS A351858. TrureTuring proves the identity for every natural index in D5.S1.Recurrence.BalaTrinomialCoefficientIdentity.result at commit 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+        "revision": "190ed0f6ac197afcde1b4e708a016e89e22c44b3",
+        "sha256": "eea959472351a78ab9bd9934b2aaa36af1953a7a14a60ec2504f7dfb9a90dcbc"
+      },
+      "state": "preparing",
+      "target_digest": "f4dcd244935b4dda33a311b90f20d908e5f05c316fdf19e673476495f3c38bb7"
+    }
+  }
 }
